@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Memora Design System Tokens — Light & Dark */
+:root {
+  --memora-bg: #FAF8F2;
+  --memora-surface: #FFFFFF;
+  --memora-elevated: #FFFFFF;
+  --memora-surface-hover: #F4F0E7;
+
+  --memora-primary: #A96F50;
+  --memora-primary-hover: #8F5A3F;
+  --memora-primary-soft: #F4EAE3;
+  --memora-primary-foreground: #FFFFFF;
+
+  --memora-secondary: #668574;
+  --memora-secondary-hover: #536F60;
+  --memora-secondary-soft: #E8EFE9;
+  --memora-secondary-foreground: #FFFFFF;
+
+  --memora-text: #403A33;
+  --memora-muted: #777064;
+  --memora-border: #EAE5DA;
+
+  --memora-warning: #B5843A;
+  --memora-warning-soft: #F6EFE0;
+  --memora-danger: #B85A4B;
+  --memora-danger-soft: #F7E8E5;
+  --memora-info: #5E7A8C;
+  --memora-info-soft: #E9EFF2;
+
+  --memora-heat-0: #EFEAE0;
+  --memora-heat-1: #D4E1D7;
+  --memora-heat-2: #A6C0AE;
+  --memora-heat-3: #668574;
+  --memora-heat-4: #476354;
+
+  --memora-shadow-sm: 0 1px 2px rgba(64, 58, 51, 0.05);
+  --memora-shadow-md: 0 8px 24px rgba(64, 58, 51, 0.08);
+  --memora-shadow-lg: 0 20px 48px rgba(64, 58, 51, 0.14);
+}
+
+.dark {
+  --memora-bg: #211F1C;
+  --memora-surface: #2C2925;
+  --memora-elevated: #37332D;
+  --memora-surface-hover: #3D3933;
+
+  --memora-primary: #D29A78;
+  --memora-primary-hover: #E0AD8E;
+  --memora-primary-soft: #3E3129;
+  --memora-primary-foreground: #211F1C;
+
+  --memora-secondary: #91AA98;
+  --memora-secondary-hover: #A4BAAA;
+  --memora-secondary-soft: #35443A;
+  --memora-secondary-foreground: #211F1C;
+
+  --memora-text: #F2EEE7;
+  --memora-muted: #B2AA9F;
+  --memora-border: #454038;
+
+  --memora-warning: #D7B06B;
+  --memora-warning-soft: #3E3628;
+  --memora-danger: #DE8778;
+  --memora-danger-soft: #422E2A;
+  --memora-info: #8FB0C4;
+  --memora-info-soft: #2E3A42;
+
+  --memora-heat-0: #35312B;
+  --memora-heat-1: #36453B;
+  --memora-heat-2: #4B6353;
+  --memora-heat-3: #6F8E79;
+  --memora-heat-4: #91AA98;
+
+  --memora-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --memora-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --memora-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.56);
+}
+
+@theme inline {
+  --color-background: var(--memora-bg);
+  --color-surface: var(--memora-surface);
+  --color-elevated: var(--memora-elevated);
+  --color-surface-hover: var(--memora-surface-hover);
+
+  --color-primary: var(--memora-primary);
+  --color-primary-hover: var(--memora-primary-hover);
+  --color-primary-soft: var(--memora-primary-soft);
+  --color-primary-foreground: var(--memora-primary-foreground);
+
+  --color-secondary: var(--memora-secondary);
+  --color-secondary-hover: var(--memora-secondary-hover);
+  --color-secondary-soft: var(--memora-secondary-soft);
+  --color-secondary-foreground: var(--memora-secondary-foreground);
+
+  --color-foreground: var(--memora-text);
+  --color-muted: var(--memora-muted);
+  --color-border: var(--memora-border);
+
+  --color-warning: var(--memora-warning);
+  --color-warning-soft: var(--memora-warning-soft);
+  --color-danger: var(--memora-danger);
+  --color-danger-soft: var(--memora-danger-soft);
+  --color-info: var(--memora-info);
+  --color-info-soft: var(--memora-info-soft);
+
+  --font-display: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --shadow-sm: var(--memora-shadow-sm);
+  --shadow-md: var(--memora-shadow-md);
+  --shadow-lg: var(--memora-shadow-lg);
+}
+
+@layer base {
+  * {
+    border-color: var(--memora-border);
+  }
+
+  html,
+  body {
+    background-color: var(--memora-bg);
+    color: var(--memora-text);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
