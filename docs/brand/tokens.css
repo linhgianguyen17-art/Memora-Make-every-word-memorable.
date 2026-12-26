@@ -1,0 +1,88 @@
+/* Memora Design System Tokens — Light & Dark */
+
+:root {
+  /* Palette — Light (Warm Editorial Paper) */
+  --memora-bg: #FAF8F2;
+  --memora-surface: #FFFFFF;
+  --memora-elevated: #FFFFFF;
+  --memora-surface-hover: #F4F0E7;
+
+  --memora-primary: #A96F50;
+  --memora-primary-hover: #8F5A3F;
+  --memora-primary-soft: #F4EAE3;
+  --memora-primary-foreground: #FFFFFF;
+
+  --memora-secondary: #668574;
+  --memora-secondary-hover: #536F60;
+  --memora-secondary-soft: #E8EFE9;
+  --memora-secondary-foreground: #FFFFFF;
+
+  --memora-text: #403A33;
+  --memora-muted: #777064;
+  --memora-border: #EAE5DA;
+
+  /* Semantic Status — Light */
+  --memora-warning: #B5843A;
+  --memora-warning-soft: #F6EFE0;
+  --memora-danger: #B85A4B;
+  --memora-danger-soft: #F7E8E5;
+  --memora-info: #5E7A8C;
+  --memora-info-soft: #E9EFF2;
+
+  /* Shadows — Light */
+  --memora-shadow-sm: 0 1px 2px rgba(64, 58, 51, 0.05);
+  --memora-shadow-md: 0 8px 24px rgba(64, 58, 51, 0.08);
+  --memora-shadow-lg: 0 20px 48px rgba(64, 58, 51, 0.14);
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-memora: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
+
+.dark {
+  /* Palette — Dark (Warm Espresso Stone) */
+  --memora-bg: #211F1C;
+  --memora-surface: #2C2925;
+  --memora-elevated: #37332D;
+  --memora-surface-hover: #3D3933;
+
+  --memora-primary: #D29A78;
+  --memora-primary-hover: #E0AD8E;
+  --memora-primary-soft: #3E3129;
+  --memora-primary-foreground: #211F1C;
+
+  --memora-secondary: #91AA98;
+  --memora-secondary-hover: #A4BAAA;
+  --memora-secondary-soft: #35443A;
+  --memora-secondary-foreground: #211F1C;
+
+  --memora-text: #F2EEE7;
+  --memora-muted: #B2AA9F;
+  --memora-border: #454038;
+
+  /* Semantic Status — Dark */
+  --memora-warning: #D7B06B;
+  --memora-warning-soft: #3E3628;
+  --memora-danger: #DE8778;
+  --memora-danger-soft: #422E2A;
+  --memora-info: #8FB0C4;
+  --memora-info-soft: #2E3A42;
+
+  /* Shadows — Dark */
+  --memora-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --memora-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --memora-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.56);
+}

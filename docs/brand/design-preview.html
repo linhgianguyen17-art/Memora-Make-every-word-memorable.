@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memora — Brand &amp; UI Design Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Exact Memora Design Tokens */
+    :root {
+      --bg: #FAF8F2;
+      --surface: #FFFFFF;
+      --elevated: #FFFFFF;
+      --surface-hover: #F4F0E7;
+      --primary: #A96F50;
+      --primary-hover: #8F5A3F;
+      --primary-soft: #F4EAE3;
+      --primary-fg: #FFFFFF;
+      --secondary: #668574;
+      --secondary-soft: #E8EFE9;
+      --text: #403A33;
+      --muted: #777064;
+      --border: #EAE5DA;
+      --warning: #B5843A;
+      --warning-soft: #F6EFE0;
+      --danger: #B85A4B;
+      --danger-soft: #F7E8E5;
+      --info: #5E7A8C;
+      --info-soft: #E9EFF2;
+      --shadow-sm: 0 1px 2px rgba(64, 58, 51, 0.05);
+      --shadow-md: 0 8px 24px rgba(64, 58, 51, 0.08);
+      --shadow-lg: 0 20px 48px rgba(64, 58, 51, 0.14);
+      --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --heat-0: #EFEAE0;
+      --heat-1: #D4E1D7;
+      --heat-2: #A6C0AE;
+      --heat-3: #668574;
+      --heat-4: #476354;
+    }
+
+    html.dark {
+      --bg: #211F1C;
+      --surface: #2C2925;
+      --elevated: #37332D;
+      --surface-hover: #3D3933;
+      --primary: #D29A78;
+      --primary-hover: #E0AD8E;
+      --primary-soft: #3E3129;
+      --primary-fg: #211F1C;
+      --secondary: #91AA98;
+      --secondary-soft: #35443A;
+      --text: #F2EEE7;
+      --muted: #B2AA9F;
+      --border: #454038;
+      --warning: #D7B06B;
+      --warning-soft: #3E3628;
+      --danger: #DE8778;
+      --danger-soft: #422E2A;
+      --info: #8FB0C4;
+      --info-soft: #2E3A42;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.56);
+      --heat-0: #35312B;
+      --heat-1: #36453B;
+      --heat-2: #4B6353;
+      --heat-3: #6F8E79;
+      --heat-4: #91AA98;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    h1, h2, h3, h4, .display {
+      font-family: var(--font-display);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    button, input, textarea { font-family: inherit; }
+
+    /* Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 244px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 22px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-mark svg path { stroke: var(--primary-fg); }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .brand-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 10px 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-item .due-pill {
+      margin-left: auto;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--primary); }
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 32px 36px 56px;
+      max-width: 1140px;
+      width: 100%;
+    }
+    .view { display: none; animation: fadeIn 180ms ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .page-header h1 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+    .page-header p { margin: 4px 0 0; color: var(--muted); }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .card-hover:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-main { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 150ms ease;
+      white-space: nowrap;
+    }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
+    .btn-lg { height: 44px; padding: 0 22px; font-size: 14.5px; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--secondary-soft); color: var(--text); }
+    .btn-secondary:hover { filter: brightness(0.96); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-hover); }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
+    .btn-icon { width: 34px; height: 34px; padding: 0; }
+    .btn-danger { background: var(--danger); color: var(--primary-fg); }
+
+    /* Inputs */
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap svg {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .input.has-icon { padding-left: 38px; }
+    .input-hero { height: 48px; font-size: 15px; border-radius: 10px; }
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    textarea.input { height: auto; padding: 10px 12px; resize: vertical; min-height: 76px; }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .badge-new { background: var(--info-soft); color: var(--info); }
+    .badge-learning { background: var(--primary-soft); color: var(--primary); }
+    .badge-review { background: var(--warning-soft); color: var(--warning); }
+    .badge-mastered { background: var(--secondary-soft); color: var(--secondary); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--muted); }
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    /* KPI */
+    .kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .kpi-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin: 6px 0 4px; line-height: 1.1; }
+    .kpi-meta { font-size: 12px; color: var(--muted); }
+    .kpi-meta.pos { color: var(--secondary); font-weight: 500; }
+
+    /* Progress bar */
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--secondary);
+      transition: width 260ms ease;
+    }
+
+    /* Word rows */
+    .word-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 120px 100px 64px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 140ms ease;
+    }
+    .word-row:last-child { border-bottom: 0; }
+    .word-row:hover { background: var(--surface-hover); }
+    .word-head {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .context-quote {
+      border-left: 2px solid var(--primary);
+      padding: 6px 14px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 12px 0;
+    }
+
+    /* Review Flashcard */
+    .review-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 36px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard-word {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 12px 0 4px;
+    }
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+      text-align: left;
+    }
+    .rate-btn {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .rate-btn:hover { transform: translateY(-1px); }
+    .rate-btn .r-label { font-weight: 600; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; }
+    .rate-btn .r-int { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .rate-btn.again:hover, .rate-btn.again:focus-visible { border-color: var(--danger); background: var(--danger-soft); }
+    .rate-btn.hard:hover, .rate-btn.hard:focus-visible { border-color: var(--warning); background: var(--warning-soft); }
+    .rate-btn.good:hover, .rate-btn.good:focus-visible { border-color: var(--secondary); background: var(--secondary-soft); }
+    .rate-btn.easy:hover, .rate-btn.easy:focus-visible { border-color: var(--info); background: var(--info-soft); }
+
+    /* Heatmap */
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 5px;
+      max-width: 440px;
+    }
+    .heat-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 5px; }
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: var(--heat-0);
+    }
+    .h1 { background: var(--heat-1); }
+    .h2 { background: var(--heat-2); }
+    .h3 { background: var(--heat-3); }
+    .h4 { background: var(--heat-4); }
+
+    /* Extension preview stage */
+    .ext-stage {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ext-popup {
+      width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .ext-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ext-body { padding: 16px; }
+    .article-mock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      position: relative;
+      min-height: 460px;
+    }
+    .highlight-word {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 500;
+      border-bottom: 2px solid var(--primary);
+    }
+    .popover-float {
+      width: 312px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      margin-top: 18px;
+    }
+
+    /* Swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .swatch-color { height: 56px; border-bottom: 1px solid var(--border); }
+    .swatch-info { padding: 8px 10px; font-size: 12px; }
+    .swatch-info strong { display: block; font-size: 12.5px; }
+    .swatch-info span { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(33, 31, 28, 0.48);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 60;
+    }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      font-weight: 500;
+      animation: fadeIn 160ms ease;
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--secondary);
+    }
+
+    /* Helper */
+    .muted { color: var(--muted); }
+    .flex { display: flex; }
+    .between { justify-content: space-between; }
+    .center { align-items: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .wrap { flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      .nav-group { flex-direction: row; flex-wrap: wrap; }
+      .nav-label, .sidebar-footer .profile-row { display: none; }
+      .main { padding: 20px 16px 48px; }
+      .grid-4, .grid-main, .ext-stage { grid-template-columns: 1fr; }
+      .ext-popup { width: 100%; }
+      .word-row { grid-template-columns: 1.5fr 1fr auto; }
+      .hide-sm { display: none; }
+      .rating-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M14 48V18c0-2.4 2.8-3.8 4.6-2.3L32 27.5l13.4-11.8c1.8-1.5 4.6-.1 4.6 2.3v30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 28v20" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Memora</div>
+          <div class="brand-tag">Remember more.</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Primary preview views">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="dictionary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Dictionary
+        </button>
+        <button class="nav-item" data-view="vocabulary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Vocabulary
+        </button>
+        <button class="nav-item" data-view="review">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          Review
+          <span class="due-pill tabular">12</span>
+        </button>
+        <button class="nav-item" data-view="statistics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Statistics
+        </button>
+
+        <div class="nav-label">Extension &amp; System</div>
+        <button class="nav-item" data-view="extension">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          Extension Popup
+        </button>
+        <button class="nav-item" data-view="tokens">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h2c3.1 0 5.6-2.5 5.6-5.6C22 6.1 17.5 2 12 2Z"/></svg>
+          Design Tokens
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span id="themeLabel">Light theme</span>
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <div class="profile-row">
+          <div class="avatar">AL</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;line-height:1.2">Alex Lin</div>
+            <div class="muted" style="font-size:11.5px">Learn better. Every day.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- 1. DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>Good evening, Alex</h1>
+            <p>You have <strong style="color:var(--text)">12 words</strong> ready for review today. Learn better. Every day.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-outline" onclick="switchView('dictionary')">Look up word</button>
+            <button class="btn btn-primary" onclick="switchView('review')">Start review</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Due Today</div>
+            <div class="kpi-value tabular">12</div>
+            <div class="kpi-meta">~6 minutes remaining</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Total Words</div>
+            <div class="kpi-value tabular">348</div>
+            <div class="kpi-meta pos">+14 this week</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Retention Rate</div>
+            <div class="kpi-value tabular">91%</div>
+            <div class="kpi-meta pos">+2.4% vs last week</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Daily Streak</div>
+            <div class="kpi-value tabular">18d</div>
+            <div class="kpi-meta">Best: 32 days</div>
+          </div>
+        </div>
+
+        <div class="grid-main mt-4">
+          <div class="card">
+            <div class="flex between center">
+              <div>
+                <h3 style="font-size:16px">Daily goal</h3>
+                <div class="muted" style="font-size:12.5px;margin-top:2px">18 of 30 reviews completed today</div>
+              </div>
+              <span class="badge badge-mastered tabular">60%</span>
+            </div>
+            <div class="progress-track mt-3"><div class="progress-fill" style="width:60%"></div></div>
+
+            <div class="flex between center mt-6" style="margin-bottom:10px">
+              <h3 style="font-size:15px">Weekly reviews</h3>
+              <span class="muted" style="font-size:12px">Last 7 days</span>
+            </div>
+            <svg viewBox="0 0 420 120" width="100%" height="120" aria-label="Weekly review bar chart">
+              <g fill="var(--secondary)" opacity="0.88">
+                <rect x="16" y="42" width="32" height="58" rx="5"/>
+                <rect x="74" y="28" width="32" height="72" rx="5"/>
+                <rect x="132" y="54" width="32" height="46" rx="5"/>
+                <rect x="190" y="18" width="32" height="82" rx="5"/>
+                <rect x="248" y="34" width="32" height="66" rx="5"/>
+                <rect x="306" y="24" width="32" height="76" rx="5"/>
+                <rect x="364" y="48" width="32" height="52" rx="5" fill="var(--primary)"/>
+              </g>
+              <g fill="var(--muted)" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">
+                <text x="32" y="116">Mon</text>
+                <text x="90" y="116">Tue</text>
+                <text x="148" y="116">Wed</text>
+                <text x="206" y="116">Thu</text>
+                <text x="264" y="116">Fri</text>
+                <text x="322" y="116">Sat</text>
+                <text x="380" y="116">Sun</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="flex between center" style="margin-bottom:14px">
+              <h3 style="font-size:16px">Recently saved</h3>
+              <button class="btn btn-ghost btn-sm" onclick="switchView('vocabulary')">View all</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="flex between center" style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div style="font-weight:600;font-family:var(--font-display)">ephemeral</div>
+                  <div class="muted" style="font-size:12px">lasting for a very short time</div>
+                </div>
+                <span class="badge badge-learning">Learning</span>
+              </div>
+              <div class="flex between center" style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div style="font-weight:600;font-family:var(--font-display)">pragmatic</div>
+                  <div class="muted" style="font-size:12px">dealing with things sensibly</div>
+                </div>
+                <span class="badge badge-mastered">Mastered</span>
+              </div>
+              <div class="flex between center" style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div style="font-weight:600;font-family:var(--font-display)">ubiquitous</div>
+                  <div class="muted" style="font-size:12px">present everywhere at once</div>
+                </div>
+                <span class="badge badge-review">Review</span>
+              </div>
+              <div class="flex between center">
+                <div>
+                  <div style="font-weight:600;font-family:var(--font-display)">laconic</div>
+                  <div class="muted" style="font-size:12px">using very few words</div>
+                </div>
+                <span class="badge badge-new">New</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DICTIONARY -->
+      <section class="view" id="view-dictionary">
+        <div class="page-header">
+          <div>
+            <h1>Dictionary</h1>
+            <p>Instant English lookup with phonetics, examples, and one-click saving.</p>
+          </div>
+        </div>
+
+        <div class="input-wrap" style="max-width:640px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="input input-hero has-icon" id="dictInput" placeholder="Try: ephemeral, pragmatic, ubiquitous, serendipity, laconic..." value="ephemeral" />
+        </div>
+        <div class="flex gap-2 wrap mt-3">
+          <button class="chip active" onclick="loadDict('ephemeral', this)">ephemeral</button>
+          <button class="chip" onclick="loadDict('pragmatic', this)">pragmatic</button>
+          <button class="chip" onclick="loadDict('ubiquitous', this)">ubiquitous</button>
+          <button class="chip" onclick="loadDict('serendipity', this)">serendipity</button>
+          <button class="chip" onclick="loadDict('laconic', this)">laconic</button>
+        </div>
+
+        <div class="card mt-6" id="dictResult" style="max-width:720px"></div>
+      </section>
+
+      <!-- 3. VOCABULARY -->
+      <section class="view" id="view-vocabulary">
+        <div class="page-header">
+          <div>
+            <h1>Vocabulary</h1>
+            <p>Your personal library — 348 saved words across 6 collections.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('Add note')">+ Add word</button>
+        </div>
+
+        <div class="flex between center wrap gap-3" style="margin-bottom:16px">
+          <div class="input-wrap" style="width:280px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="input has-icon" id="vocabSearch" placeholder="Filter saved words..." />
+          </div>
+          <div class="flex gap-2 wrap">
+            <button class="chip active" onclick="filterVocab('all', this)">All</button>
+            <button class="chip" onclick="filterVocab('due', this)">Due</button>
+            <button class="chip" onclick="filterVocab('learning', this)">Learning</button>
+            <button class="chip" onclick="filterVocab('review', this)">Review</button>
+            <button class="chip" onclick="filterVocab('mastered', this)">Mastered</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="word-row word-head">
+            <div>Word</div>
+            <div class="hide-sm">Collection / Tag</div>
+            <div>Status</div>
+            <div class="hide-sm">Next review</div>
+            <div></div>
+          </div>
+          <div id="vocabList"></div>
+        </div>
+      </section>
+
+      <!-- 4. REVIEW -->
+      <section class="view" id="view-review">
+        <div class="review-wrap">
+          <div class="flex between center" style="margin-bottom:10px">
+            <span class="muted" style="font-size:13px;font-weight:500">Daily Review Session</span>
+            <span class="tabular" id="reviewCounter" style="font-size:13px;font-weight:600">1 / 4</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:24px"><div class="progress-fill" id="reviewProgress" style="width:25%"></div></div>
+
+          <div class="flashcard" id="flashcard">
+            <div><span class="badge badge-learning" id="fcPos">adjective</span></div>
+            <div class="flashcard-word" id="fcWord">ephemeral</div>
+            <div class="muted" id="fcIpa" style="font-size:14px">/ɪˈfɛm.ər.əl/</div>
+
+            <div class="mt-4">
+              <button class="btn btn-outline btn-sm" onclick="toast('Audio pronunciation played (preview)')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                Listen
+              </button>
+            </div>
+
+            <div id="fcRevealArea" style="margin-top:28px">
+              <button class="btn btn-primary btn-lg" onclick="revealCard()">Show answer <span class="kbd" style="margin-left:6px;background:rgba(255,255,255,0.2);color:inherit;border-color:transparent">Space</span></button>
+            </div>
+
+            <div id="fcBack" style="display:none;text-align:left;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+              <div style="font-size:15.5px;font-weight:500" id="fcDef">Lasting for a very short time; fleeting or transitory.</div>
+              <div class="context-quote" id="fcExample">“Fashion trends are often ephemeral, disappearing as quickly as they arrive.”</div>
+              <div class="muted" style="font-size:12.5px"><strong>Personal note:</strong> <span id="fcNote">Good for IELTS writing essays on digital culture.</span></div>
+
+              <div class="rating-grid">
+                <button class="rate-btn again" onclick="rateCard('Again')">
+                  <div class="r-label">Again <span class="kbd">1</span></div>
+                  <div class="r-int tabular">&lt; 10m</div>
+                </button>
+                <button class="rate-btn hard" onclick="rateCard('Hard')">
+                  <div class="r-label">Hard <span class="kbd">2</span></div>
+                  <div class="r-int tabular">1d</div>
+                </button>
+                <button class="rate-btn good" onclick="rateCard('Good')">
+                  <div class="r-label">Good <span class="kbd">3</span></div>
+                  <div class="r-int tabular">3d</div>
+                </button>
+                <button class="rate-btn easy" onclick="rateCard('Easy')">
+                  <div class="r-label">Easy <span class="kbd">4</span></div>
+                  <div class="r-int tabular">7d</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="muted" style="text-align:center;font-size:12px;margin-top:14px">
+            Keyboard: <span class="kbd">Space</span> to reveal · <span class="kbd">1</span>–<span class="kbd">4</span> to rate
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. STATISTICS -->
+      <section class="view" id="view-statistics">
+        <div class="page-header">
+          <div>
+            <h1>Statistics</h1>
+            <p>Quiet, honest insight into your memory and daily habits.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="chip active" onclick="toast('Showing 30-day window')">30 days</button>
+            <button class="chip" onclick="toast('Showing 7-day window')">7 days</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card"><div class="kpi-label">Reviews (30d)</div><div class="kpi-value tabular">642</div><div class="kpi-meta pos">+18% vs prior period</div></div>
+          <div class="card"><div class="kpi-label">Accuracy</div><div class="kpi-value tabular">91.4%</div><div class="kpi-meta">Target: 85%–92%</div></div>
+          <div class="card"><div class="kpi-label">Mastered</div><div class="kpi-value tabular">142</div><div class="kpi-meta">41% of library</div></div>
+          <div class="card"><div class="kpi-label">Current Streak</div><div class="kpi-value tabular">18d</div><div class="kpi-meta">Consistent habit</div></div>
+        </div>
+
+        <div class="grid-main mt-4">
+          <div class="card">
+            <div class="flex between center" style="margin-bottom:12px">
+              <h3 style="font-size:16px">Retention trend</h3>
+              <span class="badge badge-mastered tabular">91.4% avg</span>
+            </div>
+            <svg viewBox="0 0 460 170" width="100%" height="170" aria-label="Retention line chart">
+              <g stroke="var(--border)" stroke-dasharray="3 4">
+                <line x1="36" y1="24" x2="444" y2="24"/>
+                <line x1="36" y1="68" x2="444" y2="68"/>
+                <line x1="36" y1="112" x2="444" y2="112"/>
+              </g>
+              <path d="M36 96 L104 82 L172 88 L240 60 L308 54 L376 42 L444 36 L444 140 L36 140 Z" fill="var(--secondary-soft)" opacity="0.7"/>
+              <path d="M36 96 L104 82 L172 88 L240 60 L308 54 L376 42 L444 36" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="var(--surface)" stroke="var(--secondary)" stroke-width="2">
+                <circle cx="36" cy="96" r="4"/><circle cx="104" cy="82" r="4"/><circle cx="172" cy="88" r="4"/>
+                <circle cx="240" cy="60" r="4"/><circle cx="308" cy="54" r="4"/><circle cx="376" cy="42" r="4"/><circle cx="444" cy="36" r="4"/>
+              </g>
+              <g fill="var(--muted)" font-size="11" font-family="Inter, sans-serif">
+                <text x="6" y="28">95%</text><text x="6" y="72">88%</text><text x="6" y="116">80%</text>
+                <text x="30" y="160">W1</text><text x="164" y="160">W2</text><text x="300" y="160">W3</text><text x="424" y="160">Now</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:14px">Mastery breakdown</h3>
+            <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;margin-bottom:18px">
+              <div style="width:41%;background:var(--secondary)"></div>
+              <div style="width:28%;background:var(--warning)"></div>
+              <div style="width:21%;background:var(--primary)"></div>
+              <div style="width:10%;background:var(--info)"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px">
+              <div class="flex between"><span class="flex center gap-2"><span class="badge badge-mastered">Mastered</span></span><span class="tabular"><strong>142</strong> <span class="muted">(41%)</span></span></div>
+              <div class="flex between"><span class="flex center gap-2"><span class="badge badge-review">Review</span></span><span class="tabular"><strong>97</strong> <span class="muted">(28%)</span></span></div>
+              <div class="flex between"><span class="flex center gap-2"><span class="badge badge-learning">Learning</span></span><span class="tabular"><strong>73</strong> <span class="muted">(21%)</span></span></div>
+              <div class="flex between"><span class="flex center gap-2"><span class="badge badge-new">New</span></span><span class="tabular"><strong>36</strong> <span class="muted">(10%)</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <div class="flex between center wrap gap-2" style="margin-bottom:16px">
+            <div>
+              <h3 style="font-size:16px">Activity heatmap</h3>
+              <div class="muted" style="font-size:12px">Last 12 weeks of daily review consistency</div>
+            </div>
+            <div class="flex center gap-2 muted" style="font-size:11.5px">
+              <span>Less</span>
+              <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-0);display:inline-block"></span>
+              <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-1);display:inline-block"></span>
+              <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-2);display:inline-block"></span>
+              <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-3);display:inline-block"></span>
+              <span style="width:12px;height:12px;border-radius:3px;background:var(--heat-4);display:inline-block"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </section>
+
+      <!-- 6. EXTENSION POPUP -->
+      <section class="view" id="view-extension">
+        <div class="page-header">
+          <div>
+            <h1>Extension Popup &amp; In-Page Popover</h1>
+            <p>WXT Manifest V3 Chromium extension with Shadow DOM style isolation.</p>
+          </div>
+        </div>
+
+        <div class="ext-stage">
+          <!-- Popup 360px -->
+          <div>
+            <div class="muted" style="font-size:12px;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em">Toolbar Popup · 360px</div>
+            <div class="ext-popup">
+              <div class="ext-header">
+                <div class="flex center gap-2">
+                  <div class="brand-mark" style="width:24px;height:24px;border-radius:6px">
+                    <svg width="14" height="14" viewBox="0 0 64 64" fill="none"><path d="M14 48V18c0-2.4 2.8-3.8 4.6-2.3L32 27.5l13.4-11.8c1.8-1.5 4.6-.1 4.6 2.3v30" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <strong style="font-family:var(--font-display);font-size:15px">Memora</strong>
+                </div>
+                <span class="badge badge-learning tabular">12 due</span>
+              </div>
+              <div class="ext-body">
+                <div class="input-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input class="input has-icon" style="height:36px;font-size:13px" placeholder="Quick look up..." value="serendipity" />
+                </div>
+
+                <div style="margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--bg)">
+                  <div class="flex between center">
+                    <div>
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:17px">serendipity</div>
+                      <div class="muted" style="font-size:12px">/ˌsɛr.ənˈdɪp.ɪ.ti/ · <em>noun</em></div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="toast('Saved “serendipity” to Memora')">Save</button>
+                  </div>
+                  <p style="margin:10px 0 0;font-size:12.5px">The occurrence of finding valuable or agreeable things by chance.</p>
+                </div>
+
+                <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)" class="flex between center">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:600">Today's progress</div>
+                    <div class="muted tabular" style="font-size:11.5px">18 / 30 reviews · 18d streak</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="switchView('review')">Review</button>
+                </div>
+
+                <button class="btn btn-outline" style="width:100%;margin-top:14px;height:34px;font-size:12.5px" onclick="switchView('dashboard')">Open Memora Web App</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- In-page Shadow DOM Popover -->
+          <div>
+            <div class="muted" style="font-size:12px;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em">In-Page Selection Popover · Shadow DOM</div>
+            <div class="article-mock">
+              <div class="muted" style="font-size:12px;margin-bottom:10px">example-article.com · Reading view</div>
+              <h2 style="font-size:20px;margin-bottom:12px">Designing calmer software for daily focus</h2>
+              <p style="font-size:14.5px;line-height:1.7;max-width:56ch;color:var(--muted)">
+                Modern interfaces often compete for attention with loud badges and <span class="highlight-word">ephemeral</span> notifications. Instead, enduring tools rely on clear typography, predictable spacing, and gentle feedback that respects the reader's concentration.
+              </p>
+
+              <div class="popover-float">
+                <div class="flex between center">
+                  <div>
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:16px">ephemeral</div>
+                    <div class="muted" style="font-size:11.5px">/ɪˈfɛm.ər.əl/ · adjective</div>
+                  </div>
+                  <button class="btn btn-ghost btn-icon" aria-label="Pronounce" onclick="toast('Audio played (preview)')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  </button>
+                </div>
+                <p style="font-size:12.5px;margin:8px 0 12px">Lasting for a very short time; fleeting.</p>
+                <div class="flex gap-2">
+                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="toast('Saved “ephemeral” with source context')">Save to Memora</button>
+                  <button class="btn btn-outline btn-sm" onclick="switchView('dictionary')">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DESIGN TOKENS -->
+      <section class="view" id="view-tokens">
+        <div class="page-header">
+          <div>
+            <h1>Design Tokens &amp; UI Primitives</h1>
+            <p>Toggle Light/Dark in the sidebar to inspect both themes with equal fidelity.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:12px">Active Theme Palette</h3>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:var(--bg)"></div><div class="swatch-info"><strong>Background</strong><span>--memora-bg</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--surface)"></div><div class="swatch-info"><strong>Surface</strong><span>--memora-surface</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--elevated)"></div><div class="swatch-info"><strong>Elevated</strong><span>--memora-elevated</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--primary)"></div><div class="swatch-info"><strong>Primary</strong><span>--memora-primary</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--primary-hover)"></div><div class="swatch-info"><strong>Primary Hover</strong><span>--memora-primary-hover</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--secondary)"></div><div class="swatch-info"><strong>Secondary</strong><span>--memora-secondary</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--secondary-soft)"></div><div class="swatch-info"><strong>Secondary Soft</strong><span>--memora-secondary-soft</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--text)"></div><div class="swatch-info"><strong>Text</strong><span>--memora-text</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--muted)"></div><div class="swatch-info"><strong>Muted</strong><span>--memora-muted</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--border)"></div><div class="swatch-info"><strong>Border</strong><span>--memora-border</span></div></div>
+        </div>
+
+        <div class="grid-2 mt-6">
+          <div class="card">
+            <h3 style="margin-bottom:12px">Buttons &amp; Feedback</h3>
+            <div class="flex gap-2 wrap">
+              <button class="btn btn-primary">Primary</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-outline">Outline</button>
+              <button class="btn btn-ghost">Ghost</button>
+              <button class="btn btn-danger">Delete</button>
+            </div>
+            <div class="flex gap-2 wrap mt-4">
+              <button class="btn btn-outline btn-sm" onclick="openModal('Edit vocabulary word')">Preview Modal</button>
+              <button class="btn btn-outline btn-sm" onclick="toast('Word saved to Memora')">Preview Toast</button>
+            </div>
+            <div class="flex gap-2 wrap mt-4">
+              <span class="badge badge-new">New</span>
+              <span class="badge badge-learning">Learning</span>
+              <span class="badge badge-review">Review</span>
+              <span class="badge badge-mastered">Mastered</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px">Typography Scale</h3>
+            <div style="font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-0.025em">Plus Jakarta Sans</div>
+            <div class="muted" style="font-size:12.5px;margin-bottom:12px">Headings, logo wordmark, flashcard headwords, KPIs</div>
+            <div style="font-family:var(--font-sans);font-size:15px">Inter — Clear, balanced legibility for definitions, example sentences, tables, and compact extension interfaces.</div>
+            <div class="muted mt-3" style="font-size:12px">Taglines: <strong>Remember more.</strong> · Learn better. Every day.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Preview -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size:18px">Edit word</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal()" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <label class="kpi-label" style="display:block;margin-bottom:5px">Word</label>
+          <input class="input" value="ephemeral" />
+        </div>
+        <div>
+          <label class="kpi-label" style="display:block;margin-bottom:5px">Personal note</label>
+          <textarea class="input">Often used in essays about technology, fashion, and modern media.</textarea>
+        </div>
+        <div>
+          <label class="kpi-label" style="display:block;margin-bottom:5px">Collection</label>
+          <input class="input" value="Academic Reading" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal();toast('Changes saved (preview)')">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    const DICT = {
+      ephemeral: {
+        word: "ephemeral", ipa: "/ɪˈfɛm.ər.əl/", pos: "adjective",
+        defs: ["Lasting for a very short time; fleeting or transitory.", "Short-lived in relevance or cultural impact."],
+        example: "Fashion trends are often ephemeral, disappearing as quickly as they arrive.",
+        synonyms: ["fleeting", "transient", "momentary", "brief"]
+      },
+      pragmatic: {
+        word: "pragmatic", ipa: "/præɡˈmæt.ɪk/", pos: "adjective",
+        defs: ["Dealing with things sensibly and realistically in a way based on practical rather than theoretical considerations."],
+        example: "The team adopted a pragmatic roadmap focused on shipping the core workflow first.",
+        synonyms: ["practical", "realistic", "sensible"]
+      },
+      ubiquitous: {
+        word: "ubiquitous", ipa: "/juːˈbɪk.wɪ.təs/", pos: "adjective",
+        defs: ["Present, appearing, or found everywhere at the same time."],
+        example: "Smartphones have become ubiquitous in everyday communication.",
+        synonyms: ["omnipresent", "pervasive", "universal"]
+      },
+      serendipity: {
+        word: "serendipity", ipa: "/ˌsɛr.ənˈdɪp.ɪ.ti/", pos: "noun",
+        defs: ["The occurrence and development of events by chance in a happy or beneficial way."],
+        example: "Finding that out-of-print dictionary in a small bookshop was pure serendipity.",
+        synonyms: ["fortuity", "providence", "good fortune"]
+      },
+      laconic: {
+        word: "laconic", ipa: "/ləˈkɒn.ɪk/", pos: "adjective",
+        defs: ["Using very few words; concise to the point of seeming curt or understated."],
+        example: "Her laconic reply conveyed complete confidence without unnecessary detail.",
+        synonyms: ["concise", "terse", "succinct"]
+      }
+    };
+
+    const VOCAB = [
+      { word: "ephemeral", meaning: "lasting for a very short time", col: "Academic Reading", tag: "IELTS", status: "learning", next: "Today", due: true },
+      { word: "ubiquitous", meaning: "present everywhere at once", col: "Tech Essays", tag: "writing", status: "review", next: "Today", due: true },
+      { word: "pragmatic", meaning: "dealing with things sensibly", col: "Work & Strategy", tag: "speaking", status: "mastered", next: "In 18d", due: false },
+      { word: "serendipity", meaning: "fortunate chance discovery", col: "Literature", tag: "favorite", status: "review", next: "Tomorrow", due: false },
+      { word: "laconic", meaning: "using very few words", col: "Academic Reading", tag: "concise", status: "new", next: "Today", due: true }
+    ];
+
+    const DECK = [
+      { word: "ephemeral", pos: "adjective", ipa: "/ɪˈfɛm.ər.əl/", def: "Lasting for a very short time; fleeting or transitory.", ex: "“Fashion trends are often ephemeral, disappearing as quickly as they arrive.”", note: "Good for IELTS writing essays on digital culture." },
+      { word: "pragmatic", pos: "adjective", ipa: "/præɡˈmæt.ɪk/", def: "Dealing with things sensibly based on practical considerations.", ex: "“She took a pragmatic approach to tightening the release scope.”", note: "Use in engineering & product discussions." },
+      { word: "ubiquitous", pos: "adjective", ipa: "/juːˈbɪk.wɪ.təs/", def: "Present, appearing, or found everywhere.", ex: "“Wireless headphones have become ubiquitous on morning commutes.”", note: "Pairs well with technology and society." },
+      { word: "laconic", pos: "adjective", ipa: "/ləˈkɒn.ɪk/", def: "Using very few words; concise and understated.", ex: "“His laconic summary fit on a single index card.”", note: "Synonym contrast with verbose." }
+    ];
+
+    let cardIdx = 0;
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeLabel').textContent = dark ? 'Dark theme' : 'Light theme';
+      document.getElementById('themeIcon').innerHTML = dark
+        ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    });
+
+    // Dictionary
+    function renderDict(key) {
+      const e = DICT[key.toLowerCase()];
+      const el = document.getElementById('dictResult');
+      if (!e) {
+        el.innerHTML = `<div class="muted">No entry found for "<strong>${key}</strong>". Try: ephemeral, pragmatic, ubiquitous, serendipity, laconic.</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="flex between center wrap gap-3">
+          <div>
+            <div class="flex center gap-3">
+              <h2 style="font-size:30px;font-weight:700">${e.word}</h2>
+              <button class="btn btn-outline btn-icon" onclick="toast('Pronunciation played (preview)')" aria-label="Listen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <div class="muted" style="margin-top:4px">${e.ipa} &nbsp;·&nbsp; <span class="badge badge-learning">${e.pos}</span></div>
+          </div>
+          <button class="btn btn-primary" onclick="toast('Saved “${e.word}” to your library')">Save to Memora</button>
+        </div>
+        <div class="mt-6" style="max-width:62ch">
+          <div class="kpi-label" style="margin-bottom:6px">Definitions</div>
+          <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px">
+            ${e.defs.map(d => `<li>${d}</li>`).join('')}
+          </ol>
+          <div class="context-quote mt-4">“${e.example}”</div>
+          <div class="flex gap-2 wrap mt-4 center">
+            <span class="muted" style="font-size:12px">Synonyms:</span>
+            ${e.synonyms.map(s => `<span class="tag">${s}</span>`).join('')}
+          </div>
+        </div>`;
+    }
+    function loadDict(word, chipEl) {
+      document.getElementById('dictInput').value = word;
+      chipEl.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chipEl.classList.add('active');
+      renderDict(word);
+    }
+    document.getElementById('dictInput').addEventListener('input', e => renderDict(e.target.value.trim()));
+    renderDict('ephemeral');
+
+    // Vocabulary
+    let currentFilter = 'all';
+    function renderVocab() {
+      const q = document.getElementById('vocabSearch').value.toLowerCase();
+      const rows = VOCAB.filter(v => {
+        const matchQ = v.word.includes(q) || v.meaning.toLowerCase().includes(q);
+        const matchF = currentFilter === 'all' || (currentFilter === 'due' ? v.due : v.status === currentFilter);
+        return matchQ && matchF;
+      });
+      document.getElementById('vocabList').innerHTML = rows.length ? rows.map(v => `
+        <div class="word-row">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:600;font-size:15px">${v.word}</div>
+            <div class="muted" style="font-size:12px">${v.meaning}</div>
+          </div>
+          <div class="hide-sm"><div style="font-size:12.5px">${v.col}</div><span class="tag">${v.tag}</span></div>
+          <div><span class="badge badge-${v.status}">${v.status[0].toUpperCase() + v.status.slice(1)}</span></div>
+          <div class="hide-sm tabular muted" style="font-size:12.5px">${v.next}</div>
+          <div style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="openModal('Edit “${v.word}”')">Edit</button></div>
+        </div>`).join('') : '<div style="padding:28px;text-align:center" class="muted">No matching words found.</div>';
+    }
+    function filterVocab(f, el) {
+      currentFilter = f;
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderVocab();
+    }
+    document.getElementById('vocabSearch').addEventListener('input', renderVocab);
+    renderVocab();
+
+    // Review SRS
+    function loadCard() {
+      const c = DECK[cardIdx % DECK.length];
+      document.getElementById('fcPos').textContent = c.pos;
+      document.getElementById('fcWord').textContent = c.word;
+      document.getElementById('fcIpa').textContent = c.ipa;
+      document.getElementById('fcDef').textContent = c.def;
+      document.getElementById('fcExample').textContent = c.ex;
+      document.getElementById('fcNote').textContent = c.note;
+      document.getElementById('fcBack').style.display = 'none';
+      document.getElementById('fcRevealArea').style.display = 'block';
+      document.getElementById('reviewCounter').textContent = `${(cardIdx % DECK.length) + 1} / ${DECK.length}`;
+      document.getElementById('reviewProgress').style.width = `${(((cardIdx % DECK.length) + 1) / DECK.length) * 100}%`;
+    }
+    function revealCard() {
+      document.getElementById('fcRevealArea').style.display = 'none';
+      document.getElementById('fcBack').style.display = 'block';
+    }
+    function rateCard(label) {
+      toast(`Rated “${DECK[cardIdx % DECK.length].word}” as ${label}`);
+      cardIdx++;
+      loadCard();
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('view-review').classList.contains('active')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'Space' && document.getElementById('fcBack').style.display === 'none') {
+        e.preventDefault(); revealCard();
+      } else if (document.getElementById('fcBack').style.display === 'block') {
+        const map = { '1': 'Again', '2': 'Hard', '3': 'Good', '4': 'Easy' };
+        if (map[e.key]) rateCard(map[e.key]);
+      }
+    });
+
+    // Heatmap (deterministic calm pattern)
+    const hm = document.getElementById('heatmap');
+    const pattern = [0,1,2,3,2,4,1, 2,3,1,0,2,3,4, 1,2,3,4,3,2,1, 2,4,3,2,1,2,3, 0,1,2,2,3,4,2, 3,2,4,3,1,2,3, 1,2,3,4,4,2,1, 2,3,2,1,3,4,2, 3,4,2,3,2,1,2, 1,2,4,3,3,2,4, 2,3,4,2,1,3,3, 4,3,2,4,3,2,3];
+    for (let c = 0; c < 12; c++) {
+      const col = document.createElement('div');
+      col.className = 'heat-col';
+      for (let r = 0; r < 7; r++) {
+        const cell = document.createElement('div');
+        const lvl = pattern[(c * 7 + r) % pattern.length];
+        cell.className = 'heat-cell' + (lvl ? ` h${lvl}` : '');
+        col.appendChild(cell);
+      }
+      hm.appendChild(col);
+    }
+
+    // Modal & Toast
+    function openModal(title) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = `<span class="toast-dot"></span><span>${msg}</span>`;
+      document.getElementById('toastRegion').appendChild(t);
+      setTimeout(() => t.remove(), 2800);
+    }
+  </script>
+</body>
+</html>
