@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   BookOpen,
+  ExternalLink,
   FolderPlus,
   LayoutGrid,
   List,
@@ -11,12 +12,14 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/feedback";
+import { SourceBadge } from "@/components/dictionary/source-badge";
 import { useMemora } from "@/components/providers/memora-provider";
 import type { VocabularyStatus, VocabularyWord } from "@/types/memora";
 
@@ -300,13 +303,27 @@ export default function VocabularyPage() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-display text-lg font-bold">{item.word}</h3>
+                    <Link
+                      href={`/dictionary/${item.word.toLowerCase().replace(/\s+/g, "-")}`}
+                      className="inline-flex items-center gap-1 font-display text-lg font-bold hover:text-primary"
+                    >
+                      {item.word}
+                      <ExternalLink className="h-3.5 w-3.5 text-muted" />
+                    </Link>
                     <div className="text-xs text-muted">{item.phonetic}</div>
                   </div>
                   <Badge variant={item.status}>{item.status}</Badge>
                 </div>
                 <p className="mt-3 text-sm text-foreground/90">{item.meaning}</p>
+                {item.vietnameseMeaning ? (
+                  <p className="mt-1.5 text-xs font-medium text-secondary">
+                    VI: {item.vietnameseMeaning}
+                  </p>
+                ) : null}
                 <div className="mt-3 flex flex-wrap gap-1.5">
+                  {item.dictionarySource ? (
+                    <SourceBadge source={item.dictionarySource} compact />
+                  ) : null}
                   <span className="rounded-[6px] border border-border px-2 py-0.5 text-[11px] text-muted">
                     {collectionName(item.collectionId)}
                   </span>
@@ -362,10 +379,22 @@ export default function VocabularyPage() {
                 className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface-hover sm:grid-cols-[1.5fr_1fr_110px_96px_80px]"
               >
                 <div className="min-w-0">
-                  <div className="font-display text-[15px] font-semibold">
-                    {item.word}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/dictionary/${item.word.toLowerCase().replace(/\s+/g, "-")}`}
+                      className="font-display text-[15px] font-semibold hover:text-primary"
+                    >
+                      {item.word}
+                    </Link>
+                    {item.dictionarySource ? (
+                      <SourceBadge source={item.dictionarySource} compact />
+                    ) : null}
                   </div>
-                  <div className="truncate text-xs text-muted">{item.meaning}</div>
+                  <div className="truncate text-xs text-muted">
+                    {item.vietnameseMeaning
+                      ? `${item.vietnameseMeaning} — ${item.meaning}`
+                      : item.meaning}
+                  </div>
                 </div>
                 <div className="hidden sm:block">
                   <div className="text-xs font-medium">

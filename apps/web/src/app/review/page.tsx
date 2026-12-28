@@ -6,7 +6,9 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/feedback";
+import { SourceBadge } from "@/components/dictionary/source-badge";
 import { useMemora } from "@/components/providers/memora-provider";
+import { speakWord } from "@/lib/audio/speech";
 import type { ReviewRating } from "@/types/memora";
 
 const RATINGS: {
@@ -148,9 +150,15 @@ export default function ReviewPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() =>
-                  toast(`Audio playback for “${current.word}” (preview only)`, "info")
-                }
+                onClick={() => {
+                  const result = speakWord(current.word, "en-GB");
+                  toast(
+                    result.spoken
+                      ? `Playing UK browser speech preview for “${current.word}”`
+                      : (result.reason ?? "Audio preview unavailable"),
+                    "info"
+                  );
+                }}
               >
                 <Volume2 className="h-4 w-4" />
                 Listen
@@ -172,9 +180,27 @@ export default function ReviewPage() {
               </div>
             ) : (
               <div className="mt-7 border-t border-border pt-6 text-left">
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  {current.dictionarySource ? (
+                    <SourceBadge source={current.dictionarySource} />
+                  ) : null}
+                  <span className="text-xs capitalize text-muted">
+                    {current.partOfSpeech}
+                  </span>
+                </div>
                 <div className="text-[15.5px] font-medium leading-relaxed">
                   {current.meaning}
                 </div>
+                {current.vietnameseMeaning ? (
+                  <div className="mt-2.5 rounded-[8px] border border-secondary/25 bg-secondary-soft/45 px-3 py-2 text-sm">
+                    <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-secondary">
+                      VI
+                    </span>
+                    <span className="font-medium text-foreground">
+                      {current.vietnameseMeaning}
+                    </span>
+                  </div>
+                ) : null}
                 {current.example ? (
                   <blockquote className="mt-3 border-l-2 border-primary pl-3.5 text-sm italic text-muted">
                     “{current.example}”

@@ -6,6 +6,7 @@ import { INITIAL_COLLECTIONS, INITIAL_VOCABULARY } from "@/data/mock";
 import type {
   CollectionItem,
   ReviewRating,
+  UserPreferences,
   VocabularyStatus,
   VocabularyWord,
 } from "@/types/memora";
@@ -19,6 +20,8 @@ interface ToastMessage {
 interface MemoraContextValue {
   words: VocabularyWord[];
   collections: CollectionItem[];
+  recentSearches: string[];
+  preferences: UserPreferences;
   reviewedToday: number;
   dailyGoal: number;
   dueCount: number;
@@ -27,6 +30,10 @@ interface MemoraContextValue {
   deleteWord: (id: string) => void;
   addCollection: (name: string, description: string) => void;
   deleteCollection: (id: string) => void;
+  addRecentSearch: (term: string) => void;
+  removeRecentSearch: (term: string) => void;
+  clearRecentSearches: () => void;
+  updatePreferences: (patch: Partial<UserPreferences>) => void;
   recordReview: (wordId: string, rating: ReviewRating) => void;
   toast: (text: string, tone?: "success" | "error" | "info") => void;
 }
@@ -47,9 +54,20 @@ export function MemoraProvider({ children }: { children: React.ReactNode }) {
   const [words, setWords] = React.useState<VocabularyWord[]>(INITIAL_VOCABULARY);
   const [collections, setCollections] =
     React.useState<CollectionItem[]>(INITIAL_COLLECTIONS);
+  const [recentSearches, setRecentSearches] = React.useState<string[]>([
+    "ephemeral",
+    "take into account",
+    "ran",
+    "ubiquitous",
+  ]);
+  const [preferences, setPreferences] = React.useState<UserPreferences>({
+    dailyGoal: 30,
+    preferredAccent: "uk",
+    preferredSource: "skypedia",
+    showVietnameseByDefault: true,
+  });
   const [reviewedToday, setReviewedToday] = React.useState(18);
   const [toasts, setToasts] = React.useState<ToastMessage[]>([]);
-  const dailyGoal = 30;
 
   const toast = React.useCallback(
     (text: string, tone: "success" | "error" | "info" = "success") => {
@@ -95,10 +113,11 @@ export function MemoraProvider({ children }: { children: React.ReactNode }) {
 
   const addCollection = React.useCallback(
     (name: string, description: string) => {
-      const id = name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || `col-${Date.now()}`;
+      const id =
+        name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || `col-${Date.now()}`;
       setCollections((prev) => [...prev, { id, name, description }]);
       toast(`Created collection “${name}”`);
     },
@@ -109,6 +128,33 @@ export function MemoraProvider({ children }: { children: React.ReactNode }) {
     (id: string) => {
       setCollections((prev) => prev.filter((c) => c.id !== id));
       toast("Removed collection", "info");
+    },
+    [toast]
+  );
+
+  const addRecentSearch = React.useCallback((term: string) => {
+    const clean = term.trim();
+    if (!clean) return;
+    setRecentSearches((prev) =>
+      [clean, ...prev.filter((t) => t.toLowerCase() !== clean.toLowerCase())].slice(
+        0,
+        8
+      )
+    );
+  }, []);
+
+  const removeRecentSearch = React.useCallback((term: string) => {
+    setRecentSearches((prev) => prev.filter((t) => t !== term));
+  }, []);
+
+  const clearRecentSearches = React.useCallback(() => {
+    setRecentSearches([]);
+  }, []);
+
+  const updatePreferences = React.useCallback(
+    (patch: Partial<UserPreferences>) => {
+      setPreferences((prev) => ({ ...prev, ...patch }));
+      toast("Preferences updated (demo session)");
     },
     [toast]
   );
@@ -135,14 +181,20 @@ export function MemoraProvider({ children }: { children: React.ReactNode }) {
       value={{
         words,
         collections,
+        recentSearches,
+        preferences,
         reviewedToday,
-        dailyGoal,
+        dailyGoal: preferences.dailyGoal,
         dueCount,
         addWord,
         updateWord,
         deleteWord,
         addCollection,
         deleteCollection,
+        addRecentSearch,
+        removeRecentSearch,
+        clearRecentSearches,
+        updatePreferences,
         recordReview,
         toast,
       }}

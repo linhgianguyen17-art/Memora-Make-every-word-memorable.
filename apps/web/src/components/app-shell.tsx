@@ -5,10 +5,13 @@ import { usePathname } from "next/navigation";
 import {
   BarChart3,
   BookOpen,
+  FolderKanban,
   LayoutGrid,
+  LogIn,
+  Moon,
   PlaySquare,
   Search,
-  Moon,
+  Settings,
   Sun,
 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
@@ -17,12 +20,26 @@ import { useTheme } from "./providers/theme-provider";
 import { useMemora } from "./providers/memora-provider";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
+const PRIMARY_NAV = [
   { href: "/", label: "Dashboard", icon: LayoutGrid },
   { href: "/dictionary", label: "Dictionary", icon: Search },
-  { href: "/vocabulary", label: "Vocabulary", icon: BookOpen },
+  { href: "/vocabulary", label: "My Vocabulary", icon: BookOpen },
+  { href: "/collections", label: "Collections", icon: FolderKanban },
   { href: "/review", label: "Review", icon: PlaySquare, showDue: true },
   { href: "/statistics", label: "Statistics", icon: BarChart3 },
+];
+
+const SECONDARY_NAV = [
+  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/auth", label: "Sign in", icon: LogIn },
+];
+
+const MOBILE_NAV = [
+  { href: "/", label: "Home", icon: LayoutGrid },
+  { href: "/dictionary", label: "Dict", icon: Search },
+  { href: "/vocabulary", label: "Words", icon: BookOpen },
+  { href: "/review", label: "Review", icon: PlaySquare, showDue: true },
+  { href: "/settings", label: "Settings", icon: Settings },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -30,11 +47,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { dueCount } = useMemora();
   const { theme, toggleTheme } = useTheme();
 
+  // Standalone editorial layout for Landing & Authentication pages
+  const isStandalone =
+    pathname.startsWith("/landing") || pathname.startsWith("/auth");
+  if (isStandalone) {
+    return <div className="min-h-screen bg-background text-foreground">{children}</div>;
+  }
+
   return (
-    <div className="min-h-screen bg-background text-foreground md:grid md:grid-cols-[244px_1fr]">
+    <div className="min-h-screen bg-background text-foreground md:grid md:grid-cols-[248px_1fr]">
       {/* Desktop Sidebar */}
       <aside className="hidden border-r border-border bg-surface px-3.5 py-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col">
-        <Link href="/" className="flex items-center gap-2.5 px-2.5 pb-6 pt-1">
+        <Link href="/landing" className="flex items-center gap-2.5 px-2.5 pb-6 pt-1">
           <BrandMark />
           <div>
             <div className="font-display text-[18px] font-bold leading-none tracking-[-0.025em]">
@@ -48,7 +72,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
             Workspace
           </div>
-          {NAV_ITEMS.map(({ href, label, icon: Icon, showDue }) => {
+          {PRIMARY_NAV.map(({ href, label, icon: Icon, showDue }) => {
             const active =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
@@ -72,11 +96,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
+
+          <div className="mt-4 px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
+            Account
+          </div>
+          {SECONDARY_NAV.map(({ href, label, icon: Icon }) => {
+            const active = pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={cn(
+                  "flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-primary-soft font-semibold text-primary"
+                    : "text-muted hover:bg-surface-hover hover:text-foreground"
+                )}
+              >
+                <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
           <div className="rounded-[8px] border border-border bg-background/70 px-2.5 py-2 text-[11px] leading-snug text-muted">
-            Demo mode — using local mock data (no backend connected yet).
+            Demo mode — local mock data (illustrative dictionary entries).
           </div>
           <ThemeToggle />
           <div className="flex items-center gap-2.5 px-1.5">
@@ -97,7 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Header */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-surface/95 px-4 py-3 backdrop-blur md:hidden">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/landing" className="flex items-center gap-2">
           <BrandMark className="h-7 w-7 rounded-[7px]" />
           <span className="font-display text-base font-bold">Memora</span>
         </Link>
@@ -130,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-surface/95 px-1 py-1.5 backdrop-blur md:hidden"
       >
-        {NAV_ITEMS.map(({ href, label, icon: Icon, showDue }) => {
+        {MOBILE_NAV.map(({ href, label, icon: Icon, showDue }) => {
           const active =
             href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (

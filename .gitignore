@@ -27,6 +27,12 @@ test-results/
 supabase/.branches/
 supabase/.temp/
 
+# Downloaded third-party dictionary binaries (never commit to Git)
+data/skypedia/*.db
+data/skypedia/*.db-journal
+data/skypedia/*.db-wal
+data/skypedia/*.db-shm
+
 # Logs
 *.log
 npm-debug.log*
